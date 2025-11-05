@@ -10,7 +10,7 @@
     "clean:dist": "rimraf dist",
     "clean:modules": "rimraf node_modules",
     "rebuild": "npm run clean && npm install",
-    "build": "npm run clean:dist && electron-builder --win portable",
+    "build": "npm run clean:dist && node scripts/generate-icon.js && electron-builder --win portable",
     "pack": "electron-builder --dir",
     "dist": "electron-builder"
   },
@@ -25,7 +25,8 @@
     "electron": "^38.4.0",
     "electron-builder": "^26.0.12",
     "electron-reload": "^2.0.0-alpha.1",
-    "rimraf": "^5.0.1"
+    "rimraf": "^5.0.1",
+    "png-to-ico": "^1.0.0"
   },
   "build": {
     "appId": "com.yourname.desktopclock",
@@ -35,10 +36,16 @@
         "portable",
         "nsis"
       ],
-      "icon": "build/icon.png"
+      "icon": "build/icon.ico"
     },
     "directories": {
       "output": "dist"
-    }
+    },
+    "extraResources": [
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      }
+    ]
   }
 }

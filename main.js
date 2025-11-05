@@ -86,25 +86,10 @@ function createWindow() {
 
 function createTray() {
   const { nativeImage } = require('electron');
+  const { getIconPath } = require('./create-tray-icon');
   
-  // Create a simple programmatic image for the tray icon
-  // A simple 16x16 pixel colored image
-  let trayIcon;
-  
-  try {
-    // Try to load from assets if available
-    const fs = require('fs');
-    const iconPath = path.join(__dirname, 'assets', 'tray-icon.png');
-    if (fs.existsSync(iconPath)) {
-      trayIcon = nativeImage.createFromPath(iconPath);
-    } else {
-      // Create a simple colored image programmatically
-      // Using a basic approach: create from data URL
-      trayIcon = nativeImage.createEmpty();
-    }
-  } catch (e) {
-    trayIcon = nativeImage.createEmpty();
-  }
+  // Get the correct icon path and create the tray icon
+  const trayIcon = nativeImage.createFromPath(getIconPath());
   
   tray = new Tray(trayIcon);
   
